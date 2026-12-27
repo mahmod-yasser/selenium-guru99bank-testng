@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Guru99 Bank Suite">
+    <listeners>
+        <listener class-name="com.mahmodyasser.guru99bank.base.ScreenshotListener"/>
+    </listeners>
+    <test name="Guru99 Bank Tests">
+        <classes>
+            <class name="com.mahmodyasser.guru99bank.tests.LoginTest"/>
+            <class name="com.mahmodyasser.guru99bank.tests.ManagerMenuTest"/>
+            <class name="com.mahmodyasser.guru99bank.tests.NewCustomerTest"/>
+            <class name="com.mahmodyasser.guru99bank.tests.IdFieldsTest"/>
+            <class name="com.mahmodyasser.guru99bank.tests.TransactionFormsTest"/>
+        </classes>
+    </test>
+</suite>
