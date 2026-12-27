@@ -25,7 +25,10 @@ list is in [TEST_CASES.md](TEST_CASES.md).
 | Manager pages open without a login, with an empty manager ID | Redirect to the login page |
 | Account number accepts a leading space on 7 forms, while customer ID rejects it | The same rule for both |
 
-The tests assert what the site really does, so they will fail if this changes.
+The tests assert these two behaviours, so they will fail if the site changes.
+
+One more finding is not asserted: on the manager home page the footer covers
+some menu entries, such as Fund Transfer and Log out, so they cannot be clicked.
 
 ## Not covered
 
