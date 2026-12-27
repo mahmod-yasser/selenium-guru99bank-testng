@@ -28,7 +28,7 @@ list is in [TEST_CASES.md](TEST_CASES.md).
 The tests assert these two behaviours, so they will fail if the site changes.
 
 One more finding is not asserted: on the manager home page the footer covers
-some menu entries, such as Fund Transfer and Log out, so they cannot be clicked.
+part of the side menu, so an entry such as Fund Transfer cannot be clicked there.
 
 ## Not covered
 
