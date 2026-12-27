@@ -19,8 +19,9 @@ public class ManagerMenuTest extends BaseTest {
 
     @Test(dataProvider = "sections", description = "TC-GB-09..22 Each menu entry opens its page")
     public void menuOpensPage(Section section) {
-        // Start on another page, so the entry really has to navigate.
-        Section start = section == Section.HOME ? Section.NEW_CUSTOMER : Section.HOME;
+        // Start on another page, so the entry really has to navigate. Not on the
+        // manager home page: its footer covers part of the menu (see README).
+        Section start = section == Section.NEW_CUSTOMER ? Section.EDIT_CUSTOMER : Section.NEW_CUSTOMER;
         ManagerPage page = new ManagerPage(driver).open(start);
         Assert.assertEquals(page.menuText(section), section.menuText);
         page.openFromMenu(section);
