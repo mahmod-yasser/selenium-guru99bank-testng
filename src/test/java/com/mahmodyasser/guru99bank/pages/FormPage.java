@@ -1,9 +1,11 @@
 package com.mahmodyasser.guru99bank.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -34,17 +36,21 @@ public class FormPage {
         WebElement input = field(name);
         input.clear();
         input.sendKeys(value);
-        leaveField();
+        leave(input);
     }
 
     /** Enters an empty field and leaves it again. */
     public void leaveEmpty(String name) {
-        field(name).click();
-        leaveField();
+        WebElement input = field(name);
+        input.click();
+        leave(input);
     }
 
-    private void leaveField() {
-        driver.findElement(By.className("barone")).click();
+    /** Tabs out of the field. A date field needs several tabs: month, day, year, picker. */
+    private void leave(WebElement input) {
+        for (int i = 0; i < 5 && input.equals(driver.switchTo().activeElement()); i++) {
+            new Actions(driver).sendKeys(Keys.TAB).perform();
+        }
     }
 
     public String value(String name) {
